@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e36">
+  <meta name="description" content="Расписание маршрутного такси Онега — Архангельск. Время отправления и телефоны для заказа мест.">
+  <title>Расписание маршрутного такси Онега — Архангельск</title>
+  <style>
+:root {
+  --ink: #182b28;
+  --muted: #657571;
+  --green: #153e36;
+  --green-2: #245b4f;
+  --mint: #e6f0eb;
+  --paper: #f5f7f4;
+  --line: #dfe7e1;
+  --white: #ffffff;
+  --accent: #c9e7d8;
+  --shadow: 0 14px 34px rgba(19, 49, 41, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+svg { display: block; max-width: 100%; }
+.wrap {
+  width: min(1120px, calc(100% - clamp(24px, 5vw, 48px)));
+  margin-inline: auto;
+}
+.topbar {
+  padding: clamp(8px, 1.6vw, 18px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  text-decoration: none;
+  font-weight: 760;
+  letter-spacing: -.025em;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 3.5vw, 42px);
+  height: clamp(34px, 3.5vw, 42px);
+  color: white;
+  background: var(--green);
+  border-radius: 12px;
+  flex: 0 0 auto;
+}
+.brand-mark svg { width: 22px; height: 22px; }
+.brand-name {
+  font-size: clamp(12px, 1.2vw, 15px);
+  line-height: 1.25;
+  max-width: 300px;
+  overflow-wrap: anywhere;
+}
+.top-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  padding: 9px 13px;
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 750;
+  white-space: nowrap;
+}
+.top-call:hover { border-color: #a8c6b8; background: #fbfdfb; }
+.top-call svg { width: 16px; height: 16px; }
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(16px, 2.2vw, 24px);
+  padding: clamp(18px, 3.3vw, 36px);
+  background: var(--green);
+  color: white;
+  box-shadow: var(--shadow);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -90px;
+  bottom: -170px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.03);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 11px;
+  font-weight: 800;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #8ed0ae;
+  box-shadow: 0 0 0 4px rgba(142,208,174,.14);
+}
+h1 {
+  max-width: 720px;
+  margin: 10px 0 8px;
+  font-size: clamp(30px, 4.4vw, 52px);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+h1 span { color: #a9d8bf; }
+h1 br { display: none; }
+.hero-copy {
+  max-width: 620px;
+  margin: 0;
+  color: #d5e6de;
+  font-size: clamp(13px, 1.35vw, 16px);
+  line-height: 1.4;
+}
+.hero-bottom { display: none; }
+.section { padding: clamp(18px, 2.7vw, 30px) 0 0; }
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 12px;
+}
+.section-kicker {
+  margin: 0 0 4px;
+  color: var(--green-2);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: 800;
+  font-size: 10px;
+}
+h2 {
+  margin: 0;
+  font-size: clamp(21px, 2.4vw, 28px);
+  letter-spacing: -.035em;
+  line-height: 1.16;
+}
+.section-note {
+  margin: 0;
+  max-width: 350px;
+  color: var(--muted);
+  font-size: clamp(12px, 1.1vw, 13px);
+  line-height: 1.35;
+}
+.routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
+.route-card {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(13px, 1.8vw, 20px);
+  box-shadow: 0 7px 20px rgba(19,49,41,.025);
+}
+.route-title-row { display: flex; justify-content: space-between; align-items: start; gap: 9px; }
+.route-title-row > div { min-width: 0; }
+.direction {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 6px;
+  padding: 5px 7px;
+  color: var(--green);
+  background: var(--mint);
+  border: 1px solid #d4e5da;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.route-card h3 {
+  margin: 0;
+  font-size: clamp(16px, 1.8vw, 21px);
+  letter-spacing: -.025em;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+.route-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--mint);
+  color: var(--green);
+  flex: 0 0 auto;
+}
+.route-icon svg { width: 20px; height: 20px; }
+.route-line { display: flex; align-items: center; gap: 9px; margin: 14px 0 8px; color: var(--muted); font-size: 12px; }
+.route-line::before { content: ""; width: 6px; height: 6px; flex: 0 0 auto; background: #4b9678; border-radius: 50%; box-shadow: 0 0 0 3px #e8f2ec; }
+.times { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.times li {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  background: #f8faf8;
+  border-radius: 9px;
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 780;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+.departure-note {
+  display: flex;
+  align-items: start;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid #edf1ee;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.departure-note svg { width: 14px; height: 14px; flex: 0 0 auto; margin-top: 1px; }
+.contacts { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(10px, 1.5vw, 16px); align-items: stretch; }
+.contact-intro { min-width: 0; padding: clamp(14px, 2vw, 22px); border-radius: 18px; background: #e7efe9; }
+.contact-intro .mini-icon { display: none; }
+.contact-intro h3 { margin: 0 0 7px; color: var(--green); font-size: clamp(16px, 1.75vw, 21px); line-height: 1.28; letter-spacing: -.025em; font-weight: 850; }
+.contact-intro p { margin: 0; color: #536a60; font-size: 12px; line-height: 1.4; }
+.contact-intro .contact-help { margin-top: 5px; color: #536a60; font-size: 12px; }
+.contact-list { display: grid; grid-template-columns: 1fr; gap: 8px; min-width: 0; }
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.contact-card:hover { transform: translateY(-1px); border-color: #a8c6b8; }
+.phone-icon { width: 34px; height: 34px; display: grid; place-items: center; background: var(--mint); color: var(--green); border-radius: 10px; flex: 0 0 auto; }
+.phone-icon svg { width: 18px; height: 18px; }
+.contact-meta { min-width: 0; flex: 1; }
+.operator { display: inline-flex; align-items: center; width: fit-content; padding: 5px 8px; margin-bottom: 3px; border-radius: 7px; font-size: 12px; line-height: 1; font-weight: 900; letter-spacing: .035em; }
+.operator-mts { color: #ffffff; background: #e30613; box-shadow: 0 2px 0 rgba(117, 0, 8, .12); }
+.operator-tele2 { color: #171717; background: #d6ff00; box-shadow: 0 2px 0 rgba(70, 85, 0, .14); }
+.phone-number { display: block; margin-top: 2px; font-size: clamp(15px, 1.6vw, 19px); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.call-arrow { color: var(--green-2); font-size: 10px; font-weight: 850; white-space: nowrap; }
+.notice {
+  display: flex;
+  align-items: start;
+  gap: 11px;
+  margin-top: clamp(10px, 1.5vw, 16px);
+  padding: clamp(11px, 1.5vw, 16px);
+  border: 2px solid #dda321;
+  border-left-width: 6px;
+  border-radius: 14px;
+  background: #fff0bd;
+  color: #3e2f0b;
+  font-size: clamp(12px, 1.1vw, 14px);
+  line-height: 1.42;
+  box-shadow: 0 8px 22px rgba(120, 82, 8, .10);
+}
+.notice > div { min-width: 0; }
+.notice-icon { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 9px; background: #ffd765; color: #4a3400; }
+.notice svg { width: 18px; height: 18px; }
+.notice-title { display: block; margin: 0 0 3px; color: #302000; font-size: clamp(13px, 1.25vw, 15px); line-height: 1.25; font-weight: 900; letter-spacing: .01em; }
+.notice-copy { margin: 0; font-weight: 550; }
+footer { padding: 18px 0 16px; margin-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
+.footer-title { color: var(--ink); font-weight: 750; }
+
+/* Tablet layouts: use the available width without shrinking text excessively. */
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 28px); }
+  .top-call .call-label { display: none; }
+  .section-head { align-items: start; flex-direction: column; gap: 6px; }
+  .section-note { max-width: 100%; }
+  .contacts { grid-template-columns: 1fr; }
+  .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-card { align-items: flex-start; }
+  .call-arrow { display: none; }
+  .contact-intro { padding: 13px 15px; }
+  .contact-intro h3 { font-size: clamp(15px, 2.5vw, 19px); }
+}
+
+/* Small phones: stack route cards and keep all text comfortably readable. */
+@media (max-width: 620px) {
+  .wrap { width: calc(100% - 24px); }
+  .topbar { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-name { max-width: 240px; }
+  .top-call { padding: 8px 10px; }
+  .hero { padding: 17px; }
+  h1 { font-size: clamp(30px, 8vw, 38px); line-height: 1.04; }
+  h1 br { display: block; }
+  .hero-copy { font-size: 13px; }
+  .section { padding-top: 18px; }
+  .section-head { margin-bottom: 9px; }
+  h2 { font-size: clamp(21px, 5.6vw, 26px); }
+  .routes { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .route-card { padding: 14px; }
+  .route-card h3 { font-size: clamp(17px, 4.7vw, 21px); }
+  .direction { font-size: 10px; }
+  .route-line { margin-top: 12px; }
+  .times li { font-size: 16px; padding: 7px 10px; }
+  .departure-note { font-size: 12px; }
+  .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .contact-card { padding: 10px; gap: 6px; flex-direction: column; align-items: flex-start; }
+  .phone-icon { display: none; }
+  .operator { font-size: 12px; }
+  .phone-number { font-size: clamp(12px, 3.5vw, 16px); letter-spacing: -.035em; }
+  .notice { gap: 9px; padding: 11px; }
+  .notice-icon { width: 29px; height: 29px; }
+  footer { margin-top: 14px; padding: 13px 0; }
+  .footer-inner { flex-direction: column; align-items: start; }
+}
+
+@media (max-width: 390px) {
+  .topbar { align-items: flex-start; }
+  .brand { flex: 1 1 180px; }
+  .brand-name { font-size: 12px; }
+  .top-call { margin-left: auto; }
+  .hero { padding: 15px; }
+  .notice { font-size: 12px; }
+  .contact-list { grid-template-columns: minmax(0, 1fr); }
+  .contact-card { flex-direction: row; align-items: center; padding: 10px 12px; }
+  .phone-number { font-size: 16px; }
+}
+
+/* Short landscape screens get tighter vertical spacing, not smaller page zoom. */
+@media (min-width: 761px) and (max-height: 720px) {
+  .topbar { padding-block: 7px; }
+  .hero { padding-block: 16px; }
+  .section { padding-top: 16px; }
+  .route-card { padding: 12px 14px; }
+  .contact-intro { padding-block: 12px; }
+  .notice { margin-top: 10px; padding-block: 10px; }
+  footer { margin-top: 10px; padding-block: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 10h16M8 6h.01M12 6h.01M16 6h.01M7 21l2-3m8 3-2-3"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>
+        </span>
+        <span class="brand-name">Расписание маршрутного такси<br>Онега — Архангельск</span>
+      </a>
+      <a class="top-call" href="#contacts" aria-label="Перейти к телефонам для заказа">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72l.45 3.05a2 2 0 0 1-.57 1.7L7.1 10.35a16 16 0 0 0 6 6l1.88-1.89a2 2 0 0 1 1.7-.57l3.05.45a2 2 0 0 1 1.72 2z"/></svg>
+        <span class="call-label">Заказать место</span><span>Телефоны</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="dot"></span> Расписание рейсов</div>
+        <h1 id="page-title">Онега <span>—</span><br>Архангельск</h1>
+        <p class="hero-copy">Время отправления маршрутного такси в обоих направлениях и телефоны для заказа мест — в одном месте.</p>
+        <div class="hero-bottom">
+          <span class="hero-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Время отправления</span>
+          <span class="hero-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.2 18.8a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72l.45 3.05a2 2 0 0 1-.57 1.7L7.1 10.35"/></svg> Заказ мест по телефону</span>
+        </div>
+      </section>
+
+      <section class="section" id="schedule" aria-labelledby="schedule-title">
+        <div class="section-head">
+          <div><p class="section-kicker">Выберите направление</p><h2 id="schedule-title">Расписание отправлений</h2></div>
+          <p class="section-note">Перед поездкой уточните наличие мест и актуальность времени по телефону.</p>
+        </div>
+        <div class="routes">
+          <article class="route-card">
+            <div class="route-title-row">
+              <div><p class="direction">Направление рейса</p><h3>Из Онеги → в Архангельск</h3></div>
+              <span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14M5 10h14M8 6h.01M12 6h.01M16 6h.01M8 15h.01M16 15h.01M8 22l2-3m6 3-2-3"/><path d="M5 19h14"/></svg></span>
+            </div>
+            <div class="route-line">Время отправления</div>
+            <ul class="times" aria-label="Время отправления по маршруту из Онеги в Архангельск"><li>18:00</li><li>19:00</li></ul>
+            <p class="departure-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Точное место отправления уточняйте при заказе по телефону.</p>
+          </article>
+          <article class="route-card">
+            <div class="route-title-row">
+              <div><p class="direction">Направление рейса</p><h3>Из Архангельска → в Онегу</h3></div>
+              <span class="route-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14M5 10h14M8 6h.01M12 6h.01M16 6h.01M8 15h.01M16 15h.01M8 22l2-3m6 3-2-3"/><path d="M5 19h14"/></svg></span>
+            </div>
+            <div class="route-line">Время отправления</div>
+            <ul class="times" aria-label="Время отправления по маршруту из Архангельска в Онегу"><li>07:00</li><li>08:00</li><li>09:30</li><li>10:00</li></ul>
+            <p class="departure-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Точное место отправления уточняйте при заказе по телефону.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="contacts" aria-labelledby="contacts-title">
+        <div class="section-head">
+          <div><p class="section-kicker">Бронирование</p><h2 id="contacts-title">Заказать место</h2></div>
+        </div>
+        <div class="contacts">
+          <div class="contact-intro">
+            <span class="mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72l.45 3.05a2 2 0 0 1-.57 1.7L7.1 10.35a16 16 0 0 0 6 6l1.88-1.89a2 2 0 0 1 1.7-.57l3.05.45a2 2 0 0 1 1.72 2z"/></svg></span>
+            <h3>Звоните и заказывайте места, когда точно определитесь с датой и временем.</h3>
+            <p class="contact-help">Нажмите на номер с телефона или перепишите его, если звоните с другого устройства.</p>
+          </div>
+          <div class="contact-list">
+            <a class="contact-card" href="tel:+79115997619" aria-label="Позвонить на МТС, 8 911 599-76-19">
+              <span class="phone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72l.45 3.05a2 2 0 0 1-.57 1.7L7.1 10.35a16 16 0 0 0 6 6l1.88-1.89a2 2 0 0 1 1.7-.57l3.05.45a2 2 0 0 1 1.72 2z"/></svg></span>
+              <span class="contact-meta"><span class="operator operator-mts">МТС</span><span class="phone-number">8 911 599-76-19</span></span>
+              <span class="call-arrow">ПОЗВОНИТЬ ↗</span>
+            </a>
+            <a class="contact-card" href="tel:+79539307653" aria-label="Позвонить на Теле2, 8 953 930-76-53">
+              <span class="phone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72l.45 3.05a2 2 0 0 1-.57 1.7L7.1 10.35a16 16 0 0 0 6 6l1.88-1.89a2 2 0 0 1 1.7-.57l3.05.45a2 2 0 0 1 1.72 2z"/></svg></span>
+              <span class="contact-meta"><span class="operator operator-tele2">Теле2</span><span class="phone-number">8 953 930-76-53</span></span>
+              <span class="call-arrow">ПОЗВОНИТЬ ↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="notice" role="note" aria-label="Важная информация перед поездкой">
+          <span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></svg></span>
+          <div>
+            <strong class="notice-title">Обратите внимание перед поездкой!</strong>
+            <p class="notice-copy">На сайте указано предоставленное расписание. Дни курсирования, точные места отправления и наличие свободных мест здесь не указаны — уточняйте их по телефону перед поездкой.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner"><span class="footer-title">Маршрутное такси Онега — Архангельск</span><span>Информация для пассажиров · Расписание может меняться</span></div>
+    </footer>
+  </div>
+</body>
+</html>
